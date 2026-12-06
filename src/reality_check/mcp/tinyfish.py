@@ -167,7 +167,7 @@ class TinyFishProxyManager:
 
 
 def build_tinyfish_toolset(settings: Settings) -> McpToolset:
-    """Create a read-only ADK McpToolset limited to TinyFish `search` and `fetch_content`."""
+    """Create a read-only ADK McpToolset limited to TinyFish search, fetch, and deep research."""
     return McpToolset(
         connection_params=StreamableHTTPConnectionParams(
             url=settings.tinyfish_mcp_url,
@@ -175,7 +175,7 @@ def build_tinyfish_toolset(settings: Settings) -> McpToolset:
             sse_read_timeout=max(settings.tool_timeout_seconds * 2.0, 120.0),
             terminate_on_close=False,
         ),
-        tool_filter=["search", "fetch_content"],
+        tool_filter=["search", "fetch_content", "run_deep_research_async", "get_deep_research"],
     )
 
 
@@ -334,17 +334,22 @@ def build_activity_record(
     settings: Settings | None = None,
 ) -> SearchActivity:
     """Create a sanitized SearchActivity object safe for UI rendering."""
-    if tool_name == "search":
+    if tool_name in ("search", "run_deep_research_async"):
         target = str(args.get("query") or "")
+    elif tool_name == "get_deep_research":
+        target = str(args.get("research_run_id") or "")
     else:
         urls = args.get("urls") or []
         target = ", ".join(str(u) for u in urls[:5])
         if len(urls) > 5:
             target += f" (+{len(urls) - 5} more)"
 
+    allowed_tools = {"search", "fetch_content", "run_deep_research_async", "get_deep_research"}
+    normalized_tool = tool_name if tool_name in allowed_tools else "fetch_content"
+
     return SearchActivity(
         activity_id=activity_id,
-        tool_name="search" if tool_name == "search" else "fetch_content",
+        tool_name=normalized_tool,  # type: ignore[arg-type]
         query_or_urls=redact_secrets(target, settings),
         purpose=redact_secrets(str(args.get("purpose") or ""), settings),
         started_at=started_at,

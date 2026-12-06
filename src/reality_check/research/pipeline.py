@@ -9,6 +9,7 @@ from reality_check.agents.adk_agents import (
     run_decompose_and_plan,
     run_evidence_extractor,
     run_sequential_tinyfish_research,
+    run_tinyfish_deep_research,
     run_verdict_agent,
 )
 from reality_check.mcp.tinyfish import (
@@ -112,25 +113,53 @@ class ResearchPipeline:
                 {"queries": [q.query for q in plan.queries]},
             )
 
-            # Stage 3: Sequential TinyFish search & batch fetch (0 LLM calls), then ADK extraction (LLM Call #2)
-            transition("searching", "Running sequential TinyFish searches and fetching candidate pages...")
-            emit("searching", "stage_started", "Stage 3: Connecting to TinyFish MCP and running sequential searches.", "info")
+            # Stage 3: TinyFish research (Fast: TinySearch+TinyFetch | Deep: TinyResearch+TinyFetch), then ADK extraction (LLM Call #2)
+            is_deep = request.research_mode == "deep"
+            transition(
+                "searching",
+                "Running TinyResearch deep investigation and fetching cited pages..."
+                if is_deep
+                else "Running sequential TinySearch queries and fetching candidate pages...",
+            )
+            emit(
+                "searching",
+                "stage_started",
+                "Stage 3: Connecting to TinyFish MCP ("
+                + ("TinyResearch deep mode" if is_deep else "sequential TinySearch mode")
+                + ").",
+                "info",
+            )
 
             await asyncio.to_thread(self._proxy_manager.ensure_running)
             toolset = build_tinyfish_toolset(self._settings)
             try:
-                fetched_pages, fetch_gaps = await asyncio.wait_for(
-                    run_sequential_tinyfish_research(
-                        run_id=run_id,
-                        plan=plan,
-                        toolset=toolset,
-                        settings=self._settings,
-                        repo=self._repo,
-                        emit=emit,
-                        activities_out=result.activities,
-                    ),
-                    timeout=self._settings.run_timeout_seconds,
-                )
+                if is_deep:
+                    fetched_pages, fetch_gaps = await asyncio.wait_for(
+                        run_tinyfish_deep_research(
+                            run_id=run_id,
+                            request=request,
+                            breakdown=breakdown,
+                            toolset=toolset,
+                            settings=self._settings,
+                            repo=self._repo,
+                            emit=emit,
+                            activities_out=result.activities,
+                        ),
+                        timeout=max(self._settings.run_timeout_seconds, 720.0),
+                    )
+                else:
+                    fetched_pages, fetch_gaps = await asyncio.wait_for(
+                        run_sequential_tinyfish_research(
+                            run_id=run_id,
+                            plan=plan,
+                            toolset=toolset,
+                            settings=self._settings,
+                            repo=self._repo,
+                            emit=emit,
+                            activities_out=result.activities,
+                        ),
+                        timeout=self._settings.run_timeout_seconds,
+                    )
             finally:
                 await close_toolset_safely(toolset)
                 self._repo.save_result(result)

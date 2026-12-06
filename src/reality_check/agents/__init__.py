@@ -7,6 +7,7 @@ from reality_check.agents.adk_agents import (
     run_evidence_research_agent,
     run_research_planner,
     run_sequential_tinyfish_research,
+    run_tinyfish_deep_research,
     run_verdict_agent,
 )
 
@@ -17,5 +18,6 @@ __all__ = [
     "run_evidence_research_agent",
     "run_research_planner",
     "run_sequential_tinyfish_research",
+    "run_tinyfish_deep_research",
     "run_verdict_agent",
 ]

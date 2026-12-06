@@ -11,6 +11,7 @@ import { TimelineView } from "./components/TimelineView";
 import { VerificationAndActivityPanel } from "./components/VerificationAndActivityPanel";
 import {
   TERMINAL_STATUSES,
+  type ResearchMode,
   type ResearchResult,
   type RunEvent,
   type RunSummaryItem,
@@ -20,6 +21,7 @@ const EXAMPLE_CLAIM = "Banglore is the next silicon valley";
 
 export function App() {
   const [claim, setClaim] = useState(EXAMPLE_CLAIM);
+  const [researchMode, setResearchMode] = useState<ResearchMode>("fast");
   const [showOptions, setShowOptions] = useState(false);
   const [context, setContext] = useState("");
   const [region, setRegion] = useState("");
@@ -130,6 +132,7 @@ export function App() {
     try {
       const created = await createResearchRun({
         original_claim: claim,
+        research_mode: researchMode,
         context: context.trim() || null,
         region: region.trim() || null,
         language: language.trim() || null,
@@ -207,6 +210,16 @@ export function App() {
 
             <div className="form-actions">
               <div className="left-actions">
+                <select
+                  aria-label="Research mode"
+                  className="mode-select"
+                  value={researchMode}
+                  onChange={(e) => setResearchMode(e.target.value as ResearchMode)}
+                  disabled={submitting || isRunning}
+                >
+                  <option value="fast">Fast (TinySearch + TinyFetch)</option>
+                  <option value="deep">Deep (TinyResearch + TinyFetch)</option>
+                </select>
                 <button
                   type="submit"
                   className="btn-primary"

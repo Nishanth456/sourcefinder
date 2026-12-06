@@ -1044,3 +1044,242 @@ async def run_evidence_extractor(
         output_schema=ResearchAgentOutput,
         settings=settings,
     )
+
+
+def _extract_urls_recursive(obj: Any) -> list[str]:
+    """Collect HTTP(S) URLs from nested TinyResearch JSON or markdown text."""
+    found: list[str] = []
+    seen: set[str] = set()
+    url_re = re.compile(r"https?://[^\s<>\"'\)\]]+")
+
+    def _walk(node: Any) -> None:
+        if isinstance(node, str):
+            for match in url_re.findall(node):
+                cleaned = match.rstrip(".,;:")
+                canon = canonicalize_url(cleaned)
+                if canon and canon not in seen:
+                    seen.add(canon)
+                    found.append(cleaned)
+        elif isinstance(node, list):
+            for item in node:
+                _walk(item)
+        elif isinstance(node, dict):
+            for val in node.values():
+                _walk(val)
+
+    _walk(obj)
+    return found
+
+
+async def run_tinyfish_deep_research(
+    *,
+    run_id: str,
+    request: ResearchRunRequest,
+    breakdown: ClaimBreakdown,
+    toolset: McpToolset,
+    settings: Settings,
+    repo: RunRepository,
+    emit: EventEmitter,
+    activities_out: list[SearchActivity],
+) -> tuple[list[RawPageRecord], list[str]]:
+    """Run TinyResearch (`run_deep_research_async` + `get_deep_research`) then `fetch_content`."""
+    research_gaps: list[str] = []
+    variants_hint = ", ".join(breakdown.search_variants[:4])
+    deep_query = (
+        f"Trace the origin and spread of the claim: {request.original_claim!r}. "
+        f"Search variants: {variants_hint}. "
+        "Identify the earliest verifiable primary source (with exact quote, author, publisher, publication date, and direct URL) "
+        "plus later articles that repeat, round, change, or misquote it."
+    )
+    if request.context:
+        deep_query += f" Context: {request.context}."
+    if request.region:
+        deep_query += f" Region: {request.region}."
+    if request.date_range:
+        deep_query += f" Date range: {request.date_range}."
+
+    # 1. Start TinyResearch async run
+    act_start_id = f"ACT-{len(activities_out) + 1:03d}"
+    t0 = time.monotonic()
+    started_at = utc_now_iso()
+    start_args = {"query": deep_query[:9500], "mode": "deep"}
+    emit(
+        "searching",
+        "search_started",
+        "Starting TinyResearch deep provenance investigation...",
+        "info",
+        {"mode": "deep"},
+    )
+    start_payload = await _call_tinyfish_mcp_tool(
+        toolset=toolset,
+        tool_name="run_deep_research_async",
+        arguments=start_args,
+        timeout_seconds=max(settings.tool_timeout_seconds, 60.0),
+    )
+    research_run_id = str(start_payload.get("research_run_id") or "").strip()
+    activities_out.append(
+        build_activity_record(
+            activity_id=act_start_id,
+            tool_name="run_deep_research_async",
+            args=start_args,
+            started_at=started_at,
+            ended_at=utc_now_iso(),
+            duration_ms=int((time.monotonic() - t0) * 1000),
+            status="succeeded" if research_run_id else "failed",
+            result_count=1 if research_run_id else 0,
+            summary=(
+                f"Started TinyResearch run {research_run_id}."
+                if research_run_id
+                else "TinyResearch did not return a research_run_id."
+            ),
+            settings=settings,
+        )
+    )
+    if not research_run_id:
+        research_gaps.append("TinyResearch failed to return a research_run_id.")
+        return [], research_gaps
+
+    # 2. Poll get_deep_research until output_ready=True (up to ~10 minutes)
+    report_payload: dict[str, Any] = {}
+    output_ready = False
+    for poll_idx in range(1, 25):
+        poll_act_id = f"ACT-{len(activities_out) + 1:03d}"
+        pt0 = time.monotonic()
+        p_started = utc_now_iso()
+        poll_args = {"research_run_id": research_run_id}
+        emit(
+            "searching",
+            "search_started",
+            f"Waiting for TinyResearch report (poll {poll_idx}/24)...",
+            "info",
+            {"research_run_id": research_run_id, "poll": poll_idx},
+        )
+        poll_res = await _call_tinyfish_mcp_tool(
+            toolset=toolset,
+            tool_name="get_deep_research",
+            arguments=poll_args,
+            timeout_seconds=45.0,
+        )
+        output_ready = bool(poll_res.get("output_ready"))
+        report_payload = poll_res
+        activities_out.append(
+            build_activity_record(
+                activity_id=poll_act_id,
+                tool_name="get_deep_research",
+                args=poll_args,
+                started_at=p_started,
+                ended_at=utc_now_iso(),
+                duration_ms=int((time.monotonic() - pt0) * 1000),
+                status="succeeded" if output_ready else "running",
+                result_count=1 if output_ready else 0,
+                summary=(
+                    "TinyResearch report ready."
+                    if output_ready
+                    else f"TinyResearch still running (status: {poll_res.get('status', 'in_progress')})."
+                ),
+                settings=settings,
+            )
+        )
+        if output_ready:
+            break
+
+    if not output_ready:
+        research_gaps.append("TinyResearch did not finish within the polling window.")
+
+    # 3. Extract cited URLs from TinyResearch report and batch-fetch via fetch_content for deterministic verification
+    cited_urls = _extract_urls_recursive(report_payload)[: settings.max_total_fetches]
+    emit(
+        "searching",
+        "search_completed",
+        f"TinyResearch surfaced {len(cited_urls)} candidate URL(s) for verification.",
+        "success" if cited_urls else "warning",
+        {"url_count": len(cited_urls)},
+    )
+    if not cited_urls:
+        research_gaps.append("TinyResearch did not return any fetchable HTTP(S) source URLs.")
+        return [], research_gaps
+
+    all_pages: list[RawPageRecord] = []
+    batch_size = settings.max_fetches_per_batch
+    for start_idx in range(0, len(cited_urls), batch_size):
+        batch_urls = cited_urls[start_idx : start_idx + batch_size]
+        act_id = f"ACT-{len(activities_out) + 1:03d}"
+        ft0 = time.monotonic()
+        f_started = utc_now_iso()
+        fetch_args: dict[str, Any] = {
+            "urls": batch_urls,
+            "format": "markdown",
+            "links": True,
+            "page_metadata": True,
+            "purpose": "Verify TinyResearch cited sources deterministically",
+            "per_url_timeout_ms": int(min(settings.tool_timeout_seconds * 1000, 45000)),
+        }
+        emit(
+            "fetching",
+            "fetch_started",
+            f"Fetching {len(batch_urls)} TinyResearch-cited page(s) via TinyFetch.",
+            "info",
+            {"urls": batch_urls},
+        )
+        try:
+            payload = await _call_tinyfish_mcp_tool(
+                toolset=toolset,
+                tool_name="fetch_content",
+                arguments=fetch_args,
+                timeout_seconds=max(settings.tool_timeout_seconds, 60.0),
+            )
+            pages, errors = parse_fetch_results(run_id=run_id, payload=payload)
+            for p in pages:
+                repo.upsert_raw_page(p)
+            all_pages.extend(pages)
+            err_note = None
+            if errors:
+                err_note = "; ".join(
+                    f"{e.get('url', 'unknown')}: {e.get('error') or e.get('code') or 'fetch failed'}"
+                    for e in errors[:3]
+                )
+                research_gaps.append(f"Some TinyResearch-cited pages failed to fetch: {err_note}")
+            summary = f"Fetched {len(pages)} page(s)" + (f" ({len(errors)} failed)" if errors else "") + "."
+            activities_out.append(
+                build_activity_record(
+                    activity_id=act_id,
+                    tool_name="fetch_content",
+                    args=fetch_args,
+                    started_at=f_started,
+                    ended_at=utc_now_iso(),
+                    duration_ms=int((time.monotonic() - ft0) * 1000),
+                    status="succeeded" if pages else ("failed" if errors else "empty"),
+                    result_count=len(pages),
+                    summary=summary,
+                    error_summary=err_note,
+                    settings=settings,
+                )
+            )
+            emit(
+                "fetching",
+                "fetch_completed",
+                summary,
+                "success" if pages else "warning",
+                {"activity_id": act_id, "fetched_titles": [p.title or p.final_url for p in pages]},
+            )
+        except Exception as exc:
+            safe_err = redact_secrets(f"{type(exc).__name__}: {exc}", settings)
+            activities_out.append(
+                build_activity_record(
+                    activity_id=act_id,
+                    tool_name="fetch_content",
+                    args=fetch_args,
+                    started_at=f_started,
+                    ended_at=utc_now_iso(),
+                    duration_ms=int((time.monotonic() - ft0) * 1000),
+                    status="failed",
+                    result_count=0,
+                    summary="TinyFetch batch failed.",
+                    error_summary=safe_err,
+                    settings=settings,
+                )
+            )
+            research_gaps.append(f"TinyFetch failed on TinyResearch URLs: {safe_err}")
+            emit("fetching", "tool_error", f"Fetch failed: {safe_err}", "warning", {"activity_id": act_id})
+
+    return all_pages, research_gaps

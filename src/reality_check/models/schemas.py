@@ -44,6 +44,7 @@ class ResearchRunRequest(BaseModel):
     """Input payload to start a single-claim investigation."""
 
     original_claim: str = Field(..., min_length=1, max_length=2000)
+    research_mode: Literal["fast", "deep"] = "fast"
     context: str | None = Field(default=None, max_length=1000)
     region: str | None = Field(default=None, max_length=64)
     language: str | None = Field(default=None, max_length=32)
@@ -102,7 +103,7 @@ class SearchActivity(BaseModel):
     """Observed TinyFish tool activity safe for UI display."""
 
     activity_id: str
-    tool_name: Literal["search", "fetch_content"]
+    tool_name: Literal["search", "fetch_content", "run_deep_research_async", "get_deep_research"]
     query_or_urls: str
     purpose: str = ""
     started_at: str
@@ -216,6 +217,7 @@ class ResearchResult(BaseModel):
     run_id: str
     status: RunStatus
     original_claim: str
+    research_mode: Literal["fast", "deep"] = "fast"
     context: str | None = None
     region: str | None = None
     language: str | None = None

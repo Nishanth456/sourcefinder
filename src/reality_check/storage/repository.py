@@ -123,6 +123,7 @@ class RunRepository:
             run_id=run_id,
             status="queued",
             original_claim=request.original_claim,
+            research_mode=request.research_mode,
             context=request.context,
             region=request.region,
             language=request.language,

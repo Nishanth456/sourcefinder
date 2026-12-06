@@ -38,8 +38,11 @@ export type OutcomeStatus =
   | "partial_with_gaps"
   | "failed";
 
+export type ResearchMode = "fast" | "deep";
+
 export interface ResearchRunRequest {
   original_claim: string;
+  research_mode?: ResearchMode;
   context?: string | null;
   region?: string | null;
   language?: string | null;
@@ -80,7 +83,7 @@ export interface ResearchPlan {
 
 export interface SearchActivity {
   activity_id: string;
-  tool_name: "search" | "fetch_content";
+  tool_name: "search" | "fetch_content" | "run_deep_research_async" | "get_deep_research";
   query_or_urls: string;
   purpose: string;
   started_at: string;
@@ -179,6 +182,7 @@ export interface ResearchResult {
   run_id: string;
   status: RunStatus;
   original_claim: string;
+  research_mode?: ResearchMode;
   context: string | null;
   region: string | null;
   language: string | null;

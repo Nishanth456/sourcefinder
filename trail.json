@@ -1,0 +1,1240 @@
+{
+  "run_id": "3e6f81a973d3",
+  "status": "completed_with_gaps",
+  "original_claim": "The S&P 500 crossed 7,000 for the first time in history in April 2026",
+  "research_mode": "fast",
+  "context": null,
+  "region": null,
+  "language": null,
+  "date_range": null,
+  "created_at": "2026-12-06T07:26:48.963736+00:00",
+  "updated_at": "2026-12-06T07:28:30.829003+00:00",
+  "completed_at": "2026-12-06T07:28:30.829003+00:00",
+  "outcome_status": "no_original_source_found",
+  "summary": "The claim that the S&P 500 crossed 7,000 for the first time in history in April 2026 is inaccurate. Earliest verified reporting from January 28, 2026 (SRC-002) documents that 'The S&P 500 briefly crossed 7,000 for the first time' on that date. Sources from April 2026 (SRC-001, SRC-004) confirm that April 16, 2026 was the milestone for the first official close above 7,000, while explicitly noting that the index had already crossed 7,000 intraday on January 28, 2026.",
+  "limitations": [
+    "Direct original articles from Finimize and GuruFocus were evaluated through syndications on IBKR Campus and Yahoo Finance.",
+    "Saxo Bank options analysis URLs returned page_not_found errors and could not be retrieved.",
+    "Original GuruFocus article text was not directly fetched; text was analyzed via Yahoo Finance syndication.",
+    "Original Finimize article was not directly fetched; text was analyzed via IBKR Campus syndication.",
+    "Some candidate pages failed to fetch: https://home.saxo/en-gb/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026: page_not_found; https://www.home.saxo/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026: page_not_found"
+  ],
+  "claim_breakdown": {
+    "original_claim": "The S&P 500 crossed 7,000 for the first time in history in April 2026",
+    "statements": [
+      {
+        "statement_id": "S1",
+        "text": "The S&P 500 index crossed the 7,000 milestone for the first time in history in April 2026.",
+        "statement_type": "factual_claim",
+        "checkability_notes": "Directly checkable against historical and current S&P 500 market data and financial records."
+      }
+    ],
+    "ambiguity_notes": [
+      "The claim asserts a specific milestone and date (April 2026), which may be in the future depending on the verification timestamp."
+    ],
+    "search_variants": [
+      "S&P 500 crosses 7000",
+      "S&P 500 7000 milestone April 2026",
+      "SPX 7000 all-time high",
+      "S&P 500 record high 7,000"
+    ],
+    "normalization_notes": [
+      "Ensure standard financial index tickers (SPX, S&P 500) and numeric formatting (7000, 7,000) are tested."
+    ]
+  },
+  "research_plan": {
+    "queries": [
+      {
+        "query_id": "Q1",
+        "statement_id": "S1",
+        "query": "\"S&P 500\" 7000 \"April 2026\" OR \"crossed 7,000\"",
+        "purpose": "Check for exact reports or announcements of the S&P 500 reaching 7,000 in April 2026.",
+        "target_source_type": "reporting",
+        "domain_type": "web",
+        "layer": "direct_match"
+      },
+      {
+        "query_id": "Q2",
+        "statement_id": "S1",
+        "query": "\"S&P 500\" milestone record all-time high history 7000",
+        "purpose": "Check official historical records and market tracking to determine if the 7,000 milestone has ever occurred.",
+        "target_source_type": "primary_evidence",
+        "domain_type": "web",
+        "layer": "evidence_gathering"
+      },
+      {
+        "query_id": "Q3",
+        "statement_id": "S1",
+        "query": "S&P 500 index reaches 7,000 record high",
+        "purpose": "Identify any major financial news coverage documenting the index crossing 7,000.",
+        "target_source_type": "reporting",
+        "domain_type": "news",
+        "layer": "news_coverage"
+      }
+    ],
+    "max_fetches": 8,
+    "max_citation_depth": 2,
+    "stop_conditions": [
+      "Confirmed date and milestone reached in verified financial market data.",
+      "Verified that the current date is prior to April 2026 or that the index has not crossed 7,000."
+    ]
+  },
+  "earliest_source": {
+    "found": false,
+    "source_id": "SRC-002",
+    "headline": "Exact claim not confirmed — Best finding: S&P 500 first crossed 7,000 intraday on January 28, 2026, and recorded its first closing milestone above 7,000 on April 16, 2026",
+    "basis": "Verified financial reporting confirms that the S&P 500 index first breached 7,000 intraday on January 28, 2026 (earliest source found in this search: SRC-002, corroborated by SRC-003). The April 2026 event (SRC-001, SRC-004) represented the first time the index closed above 7,000, directly refuting the claim that the first crossing in history occurred in April 2026.",
+    "caveats": [
+      "SRC-002 was verified via IBKR Campus syndication rather than the direct primary Finimize publication.",
+      "The claim conflates the earliest intraday crossing (January 28, 2026) with the first closing high above 7,000 (April 16, 2026)."
+    ]
+  },
+  "timeline_sources": [
+    {
+      "source_id": "SRC-002",
+      "title": "S&P 500 Taps 7,000 As Chip Stocks Lead The Charge | IBKR Campus US",
+      "author": "Finimize Newsroom",
+      "publisher": "IBKR Campus US",
+      "published_at": "2026-01-28T15:15:03+00:00",
+      "updated_at": "2026-01-29T10:05:50+00:00",
+      "date_precision": "datetime",
+      "date_basis": "published_at and updated_at ISO timestamps in page metadata",
+      "url": "https://www.interactivebrokers.com/campus/traders-insight/securities/stocks/sp-500-taps-7000-as-chip-stocks-lead-the-charge/",
+      "canonical_url": "https://interactivebrokers.com/campus/traders-insight/securities/stocks/sp-500-taps-7000-as-chip-stocks-lead-the-charge",
+      "exact_quote": "The S&P 500 briefly crossed 7,000 for the first time, lifted by a semiconductor rally as investors looked ahead to the Federal Reserve’s next rate decision and a wave of mega-cap earnings.",
+      "supporting_context": "Reports on the intraday breach of the 7,000 mark on January 28, 2026, refuting the claim that the first crossing in history occurred in April 2026.",
+      "claim_statement_id": "S1",
+      "source_type": "syndication",
+      "cites_source_id": null,
+      "cited_url": null,
+      "relationship_basis": "unknown",
+      "verification_status": "pass",
+      "relationship_label": "unresolved",
+      "reasoning_note": "Earliest source found in this search reporting the first intraday crossing of 7,000 on January 28, 2026. Serves as baseline for chronological crossing.",
+      "fetched_at": "2026-12-06T07:27:17.954153+00:00",
+      "fetch_status": "fetched",
+      "fetch_error": null,
+      "raw_text_hash": "eabac9d85eb2f192",
+      "raw_text_length": 4098,
+      "outbound_links": [
+        "https://www.interactivebrokers.com/campus/prediction-market-simulator/",
+        "https://www.interactivebrokers.com/mkt/?src=campus35a&url=%2Fen%2Fhome.php",
+        "https://www.interactivebrokers.com/mkt/?src=campus35b&url=%2Fen%2Fwhyib%2Foverview.php",
+        "https://www.interactivebrokers.com/mkt/?src=campus35c&url=%2Fen%2Ftrading%2Ffree-trial.php",
+        "https://www.interactivebrokers.com/campus/",
+        "https://www.interactivebrokers.com/campus/traders-insight/securities/stocks/sp-500-taps-7000-as-chip-stocks-lead-the-charge/",
+        "https://ndcdyn.interactivebrokers.com/mkt/?src=campus35d&url=%2Fsso%2FLogin%3FRL%3D1%26locale%3Den_US",
+        "https://ndcdyn.interactivebrokers.com/mkt/?src=campus44&url=%2FUniversal%2FApplication%3Fft%3DT%26spltst%3Dwww",
+        "https://www.interactivebrokers.com/campus/traders-academy/finance-courses/",
+        "https://www.interactivebrokers.com/campus/category/traders-insight/",
+        "https://www.interactivebrokers.com/campus/category/ibkr-quant-news/ibkr-quant-home/",
+        "https://www.interactivebrokers.com/campus/webinar-categories/upcoming-webinars/",
+        "https://www.interactivebrokers.com/campus/category/podcasts/",
+        "https://www.interactivebrokers.com/campus/ibkr-api-page/ibkr-api-home/",
+        "https://www.interactivebrokers.com/campus/student-trading-lab/",
+        "https://www.interactivebrokers.com/campus/traders-glossary/ibkr-traders-glossary/",
+        "https://www.interactivebrokers.com/campus/traders-academy/beginner-trading/",
+        "https://www.interactivebrokers.com/campus/traders-academy/intermediate-trading/",
+        "https://www.interactivebrokers.com/campus/traders-academy/advanced-trading/",
+        "https://www.interactivebrokers.com/campus/trading-lessons/interactive-learning/",
+        "https://ibkrcampus.com/campus/investmentor-lp/",
+        "https://www.interactivebrokers.com/campus/traders-academy/stocks/",
+        "https://www.interactivebrokers.com/campus/traders-academy/options/",
+        "https://www.interactivebrokers.com/campus/traders-academy/futures/",
+        "https://www.interactivebrokers.com/campus/traders-academy/bonds/",
+        "https://www.interactivebrokers.com/campus/traders-academy/other-trading-products/",
+        "https://www.interactivebrokers.com/campus/traders-academy/ibkr-student-trading-lab/",
+        "https://www.interactivebrokers.com/campus/traders-academy/economics/",
+        "https://www.interactivebrokers.com/campus/traders-academy/fundamentals/",
+        "https://www.interactivebrokers.com/campus/traders-academy/intro-to-ibkr-tools/",
+        "https://www.interactivebrokers.com/campus/traders-academy/advanced-ibkr-tools/",
+        "https://www.interactivebrokers.com/campus/traders-academy/institutions/",
+        "https://www.interactivebrokers.com/campus/traders-academy/taxes/",
+        "https://www.interactivebrokers.com/campus/traders-academy/api/",
+        "https://www.interactivebrokers.com/campus/traders-academy/zh-hans/",
+        "https://www.interactivebrokers.com/campus/traders-academy/zh-hant/",
+        "https://www.interactivebrokers.com/campus/traders-academy/fr/",
+        "https://www.interactivebrokers.com/campus/traders-academy/de/",
+        "https://www.interactivebrokers.com/campus/traders-academy/hu/",
+        "https://www.interactivebrokers.com/campus/traders-academy/it/",
+        "https://www.interactivebrokers.com/campus/traders-academy/ja/",
+        "https://www.interactivebrokers.com/campus/traders-academy/pt/",
+        "https://www.interactivebrokers.com/campus/traders-academy/ru/",
+        "https://www.interactivebrokers.com/campus/traders-academy/es/",
+        "https://www.interactivebrokers.com/campus/trading-lessons/interactive-learning/#/",
+        "https://www.interactivebrokers.com/campus/traders-insight/",
+        "https://www.interactivebrokers.com/campus/cme-market-pulse/",
+        "https://www.interactivebrokers.com/campus/category/traders-insight/securities/stocks/",
+        "https://www.interactivebrokers.com/campus/category/traders-insight/securities/options/",
+        "https://www.interactivebrokers.com/campus/category/traders-insight/securities/futures/"
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "title": "Major U.S. stock market index S&P 500 hits 7,000 for first time in history",
+      "author": "ABCNews",
+      "publisher": "ABC News: Breaking News in Pakistan & World Today",
+      "published_at": "2026-01-29T12:31:26+05:00",
+      "updated_at": null,
+      "date_precision": "datetime",
+      "date_basis": "published_at timestamp in page metadata",
+      "url": "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/",
+      "canonical_url": "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history",
+      "exact_quote": "U.S. President Donald Trump hailed the milestone, declaring on Truth Social: “The S&P 500 just hit 7,000 for the first time ever. America is back.”",
+      "supporting_context": "Article from January 29, 2026 describing the index climbing above 7,000 points intraday on Wednesday January 28, 2026.",
+      "claim_statement_id": "S1",
+      "source_type": "reporting",
+      "cites_source_id": null,
+      "cited_url": null,
+      "relationship_basis": "unknown",
+      "verification_status": "pass",
+      "relationship_label": "repeated",
+      "reasoning_note": "Reports on the same milestone reached on January 28, 2026, echoing the crossing through presidential statements without changing the underlying milestone date.",
+      "fetched_at": "2026-12-06T07:27:13.005776+00:00",
+      "fetch_status": "fetched",
+      "fetch_error": null,
+      "raw_text_hash": "738f0a7c6666a20e",
+      "raw_text_length": 2495,
+      "outbound_links": [
+        "https://abcnews.com.pk/fm-dar-german-counterpart-discuss-bilateral-ties-cooperation/",
+        "https://abcnews.com.pk/robert-pattinson-breaks-major-rule-on-batman-2-set-post-james-bond-news/",
+        "https://abcnews.com.pk/nyc-residents-protest-over-controversial-manhattan-public-housing-redevelopment/",
+        "https://abcnews.com.pk/elon-musk-brands-sir-lewis-hamilton-the-hypocrite-after-fresh-criticism/",
+        "https://abcnews.com.pk/abdul-el-sayed-secures-major-publishing-deal-ahead-of-historic-senate-debut/",
+        "https://abcnews.com.pk/fog-delays-flights-shuts-motorways/",
+        "https://abcnews.com.pk/kris-jenner-gets-emotional-on-grandson-saint-wests-special-day/",
+        "https://abcnews.com.pk/experts-urge-healthier-lifestyles-to-combat-obesity-diabetes/",
+        "https://abcnews.com.pk/iranians-keen-to-tap-gwadar-ports-potential/",
+        "https://abcnews.com.pk/nvidia-ceo-jensen-huang-received-white-house-guidance-ahead-of-congressional-testimony/",
+        "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/",
+        "https://abcnews.com.pk/feed/",
+        "https://abcnews.com.pk/",
+        "https://youtube.com/shorts/MFWQa_IaaNc?feature=shared",
+        "https://abcnews.com.pk/category/latest/",
+        "https://abcnews.com.pk/category/pakistan/",
+        "https://abcnews.com.pk/category/world/",
+        "https://abcnews.com.pk/category/opinion/",
+        "https://abcnews.com.pk/category/business/",
+        "https://abcnews.com.pk/category/sports/",
+        "https://abcnews.com.pk/category/tech/",
+        "https://abcnews.com.pk/category/entertainment/",
+        "https://youtube.com/shorts/8AydNJ7-uKg?feature=shared",
+        "https://abcnews.com.pk/author/abcnews/",
+        "https://www.facebook.com/sharer.php?u=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/",
+        "https://twitter.com/intent/tweet?text=Major%20U.S.%20stock%20market%20index%20S%26P%20500%20hits%207%2C000%20for%20first%20time%20in%20history&url=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/",
+        "https://www.linkedin.com/shareArticle?mini=true&url=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/&title=Major%20U.S.%20stock%20market%20index%20S%26P%20500%20hits%207%2C000%20for%20first%20time%20in%20history",
+        "https://www.tumblr.com/share/link?url=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/&name=Major%20U.S.%20stock%20market%20index%20S%26P%20500%20hits%207%2C000%20for%20first%20time%20in%20history",
+        "https://pinterest.com/pin/create/button/?url=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/&description=Major%20U.S.%20stock%20market%20index%20S%26P%20500%20hits%207%2C000%20for%20first%20time%20in%20history&media=https://www.bolnews.com/wp-content/uploads/2026/01/US-2.webp",
+        "https://reddit.com/submit?url=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/&title=Major%20U.S.%20stock%20market%20index%20S%26P%20500%20hits%207%2C000%20for%20first%20time%20in%20history",
+        "https://vk.com/share.php?url=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/",
+        "https://connect.ok.ru/dk?st.cmd=WidgetSharePreview&st.shareUrl=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/&description=Major%20U.S.%20stock%20market%20index%20S%26P%20500%20hits%207%2C000%20for%20first%20time%20in%20history&media=https://www.bolnews.com/wp-content/uploads/2026/01/US-2.webp",
+        "https://getpocket.com/save?title=Major%20U.S.%20stock%20market%20index%20S%26P%20500%20hits%207%2C000%20for%20first%20time%20in%20history&url=https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/",
+        "https://abcnews.com.pk",
+        "https://abcnews.com.pk/kse-100-falls-over-1500-points-during-early-trading/",
+        "https://abcnews.com.pk/ray-j-says-heart-is-only-beating-25-after-hospitalisation-claims-doctors-gave-months-to-live/",
+        "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/#respond",
+        "https://www.facebook.com/#",
+        "https://youtube.com/channel/#",
+        "https://instagram.com/#",
+        "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/#widget_tabs-1-popular",
+        "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/#widget_tabs-1-recent",
+        "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history/#widget_tabs-1-comments",
+        "https://abcnews.com.pk/from-a-small-swat-shop-to-a-nationwide-supply-chain-the-smz-tools-story/",
+        "https://abcnews.com.pk/selena-gomez-reveals-how-music-therapy-can-help-deal-with-mental-health/",
+        "https://abcnews.com.pk/islamabad-riyadh-close-ranks-to-boost-defence-ties/",
+        "https://abcnews.com.pk/matlock-season-2-left-hanging-after-key-stars-abrupt-firing/",
+        "https://abcnews.com.pk/elle-fanning-reflects-on-her-biggest-career-milestone-feeling-another-shift/",
+        "https://abcnews.com.pk/about-us/",
+        "https://abcnews.com.pk/contact-us/"
+      ]
+    },
+    {
+      "source_id": "SRC-001",
+      "title": "S&P 500 Breaks 7,000 Milestone for Second Time Ever in History",
+      "author": "Nauman Khan",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-04-16T12:32:08+00:00",
+      "updated_at": null,
+      "date_precision": "datetime",
+      "date_basis": "published_at ISO timestamp and article byline",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-breaks-7-000-123208327.html",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/p-500-breaks-7-000-123208327.html",
+      "exact_quote": "The S&P 500 closed above the 7,000 level for the first time on April 16. The index had previously touched 7,000 in intraday trading on Jan. 28 but failed to hold the threshold through the closing bell.",
+      "supporting_context": "The article reports that the S&P 500 achieved its first close above 7,000 on April 16, 2026, but notes that it had already crossed the 7,000 mark intraday on January 28, 2026.",
+      "claim_statement_id": "S1",
+      "source_type": "syndication",
+      "cites_source_id": null,
+      "cited_url": null,
+      "relationship_basis": "unknown",
+      "verification_status": "pass",
+      "relationship_label": "changed",
+      "reasoning_note": "Materially shifts definition from first intraday crossing to first market close above 7,000, explicitly clarifying that Jan. 28 was the prior intraday crossing.",
+      "fetched_at": "2026-12-06T07:27:13.005776+00:00",
+      "fetch_status": "fetched",
+      "fetch_error": null,
+      "raw_text_hash": "bbdd48041e7228c8",
+      "raw_text_length": 1427,
+      "outbound_links": [
+        "https://finance.yahoo.com/markets/stocks/articles/p-500-breaks-7-000-123208327.html#navigation-container",
+        "https://finance.yahoo.com/markets/stocks/articles/p-500-breaks-7-000-123208327.html#nimbus-app",
+        "https://finance.yahoo.com/markets/stocks/articles/p-500-breaks-7-000-123208327.html#right-rail",
+        "https://finance.yahoo.com/",
+        "https://www.yahoo.com/",
+        "https://www.yahoo.com/news/",
+        "https://sports.yahoo.com/",
+        "https://www.yahoo.com/news/us/",
+        "https://www.yahoo.com/news/politics/",
+        "https://www.yahoo.com/news/world/",
+        "https://tech.yahoo.com/",
+        "https://www.yahoo.com/news/science/",
+        "https://www.yahoo.com/guides/originals/",
+        "https://www.yahoo.com/election/",
+        "https://weather.yahoo.com",
+        "https://www.yahoo.com/newsletters/",
+        "https://finance.yahoo.com/portfolios/",
+        "https://finance.yahoo.com/news/",
+        "https://finance.yahoo.com/markets/",
+        "https://finance.yahoo.com/research-hub/screener/",
+        "https://finance.yahoo.com/community/",
+        "https://finance.yahoo.com/personal-finance/",
+        "https://finance.yahoo.com/videos/",
+        "https://football.fantasysports.yahoo.com/",
+        "https://sports.yahoo.com/nfl/",
+        "https://sports.yahoo.com/college-football/",
+        "https://sports.yahoo.com/nba/",
+        "https://sports.yahoo.com/mlb/",
+        "https://sports.yahoo.com/nhl/",
+        "https://sports.yahoo.com/college-basketball/",
+        "https://sports.yahoo.com/soccer/",
+        "https://sports.yahoo.com/fantasy/",
+        "https://sports.yahoo.com/betting/",
+        "https://sports.yahoo.com/nfl/odds/",
+        "https://sports.yahoo.com/newsletters/yahoo-sports-am/",
+        "https://shopping.yahoo.com/",
+        "https://shopping.yahoo.com/style/",
+        "https://shopping.yahoo.com/beauty/",
+        "https://shopping.yahoo.com/health/",
+        "https://shopping.yahoo.com/home-garden/",
+        "https://shopping.yahoo.com/tech/",
+        "https://shopping.yahoo.com/gift-ideas/",
+        "https://shopping.yahoo.com/stores/",
+        "https://shopping.yahoo.com/guides/",
+        "https://shopping.yahoo.com/deals/",
+        "https://shopping.yahoo.com/toys-games/",
+        "https://shopping.yahoo.com/general/",
+        "https://shopping.yahoo.com/pets/",
+        "https://www.yahoo.com/games/",
+        "https://www.yahoo.com/games/play/mini-crossword/"
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "title": "S&P 500 closes above 7,000 for the first time",
+      "author": "Cris Tolomia",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-04-17T11:47:05+00:00",
+      "updated_at": null,
+      "date_precision": "datetime",
+      "date_basis": "published_at timestamp in page metadata",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-closes-above-7-114705399.html",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/p-500-closes-above-7-114705399.html",
+      "exact_quote": "Wednesday marked a milestone for the S&P 500, which notched an all-time closing high of 7,022.95 — wiping out every point lost since fighting between the U.S., Israel, and Iran broke out in late February and topping the January peak that had stood as the prior record.",
+      "supporting_context": "Reports on the milestone close above 7,000 on Wednesday, April 15/16, 2026, while explicitly referencing the January 2026 peak as the prior high.",
+      "claim_statement_id": "S1",
+      "source_type": "syndication",
+      "cites_source_id": null,
+      "cited_url": null,
+      "relationship_basis": "unknown",
+      "verification_status": "pass",
+      "relationship_label": "repeated",
+      "reasoning_note": "Substantially repeats the April closing milestone, noting the new closing high of 7,022.95 and reiterating that the January peak was the prior record.",
+      "fetched_at": "2026-12-06T07:27:17.954153+00:00",
+      "fetch_status": "fetched",
+      "fetch_error": null,
+      "raw_text_hash": "92ecb9ad9b5f3088",
+      "raw_text_length": 3333,
+      "outbound_links": [
+        "https://finance.yahoo.com/markets/stocks/articles/p-500-closes-above-7-114705399.html#navigation-container",
+        "https://finance.yahoo.com/markets/stocks/articles/p-500-closes-above-7-114705399.html#nimbus-app",
+        "https://finance.yahoo.com/markets/stocks/articles/p-500-closes-above-7-114705399.html#right-rail",
+        "https://finance.yahoo.com/",
+        "https://www.yahoo.com/",
+        "https://www.yahoo.com/news/",
+        "https://sports.yahoo.com/",
+        "https://www.yahoo.com/news/us/",
+        "https://www.yahoo.com/news/politics/",
+        "https://www.yahoo.com/news/world/",
+        "https://tech.yahoo.com/",
+        "https://www.yahoo.com/news/science/",
+        "https://www.yahoo.com/guides/originals/",
+        "https://www.yahoo.com/election/",
+        "https://weather.yahoo.com",
+        "https://www.yahoo.com/newsletters/",
+        "https://finance.yahoo.com/portfolios/",
+        "https://finance.yahoo.com/news/",
+        "https://finance.yahoo.com/markets/",
+        "https://finance.yahoo.com/research-hub/screener/",
+        "https://finance.yahoo.com/community/",
+        "https://finance.yahoo.com/personal-finance/",
+        "https://finance.yahoo.com/videos/",
+        "https://football.fantasysports.yahoo.com/",
+        "https://sports.yahoo.com/nfl/",
+        "https://sports.yahoo.com/college-football/",
+        "https://sports.yahoo.com/nba/",
+        "https://sports.yahoo.com/mlb/",
+        "https://sports.yahoo.com/nhl/",
+        "https://sports.yahoo.com/college-basketball/",
+        "https://sports.yahoo.com/soccer/",
+        "https://sports.yahoo.com/fantasy/",
+        "https://sports.yahoo.com/betting/",
+        "https://sports.yahoo.com/nfl/odds/",
+        "https://sports.yahoo.com/newsletters/yahoo-sports-am/",
+        "https://shopping.yahoo.com/",
+        "https://shopping.yahoo.com/style/",
+        "https://shopping.yahoo.com/beauty/",
+        "https://shopping.yahoo.com/health/",
+        "https://shopping.yahoo.com/home-garden/",
+        "https://shopping.yahoo.com/tech/",
+        "https://shopping.yahoo.com/gift-ideas/",
+        "https://shopping.yahoo.com/stores/",
+        "https://shopping.yahoo.com/guides/",
+        "https://shopping.yahoo.com/deals/",
+        "https://shopping.yahoo.com/toys-games/",
+        "https://shopping.yahoo.com/general/",
+        "https://shopping.yahoo.com/pets/",
+        "https://www.yahoo.com/games/",
+        "https://www.yahoo.com/games/play/mini-crossword/"
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "title": "Stocks jump to close out an erratic week that was also Wall Street's best in more than a year",
+      "author": "DAMIAN J. TROISE",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-11-27T02:18:41+00:00",
+      "updated_at": null,
+      "date_precision": "datetime",
+      "date_basis": "published_at metadata timestamp",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-rise-ahead-021841973.html",
+      "canonical_url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-rise-ahead-021841973.html",
+      "exact_quote": "All told, the S&P 500 rose 114.71 points to 7,297.49.",
+      "supporting_context": "AP market wrap on November 27, 2026 discussing broader index level movements.",
+      "claim_statement_id": "S1",
+      "source_type": "reporting",
+      "cites_source_id": null,
+      "cited_url": null,
+      "relationship_basis": "unknown",
+      "verification_status": "pass",
+      "relationship_label": "changed",
+      "reasoning_note": "Later routine market wrap reporting higher index levels (7,297.49) in late November 2026 without referencing earlier 7,000 milestone origins.",
+      "fetched_at": "2026-12-06T07:27:17.954153+00:00",
+      "fetch_status": "fetched",
+      "fetch_error": null,
+      "raw_text_hash": "edb0c16633aff6dd",
+      "raw_text_length": 4035,
+      "outbound_links": [
+        "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-rise-ahead-021841973.html#navigation-container",
+        "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-rise-ahead-021841973.html#nimbus-app",
+        "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-rise-ahead-021841973.html#right-rail",
+        "https://finance.yahoo.com/",
+        "https://www.yahoo.com/",
+        "https://www.yahoo.com/news/",
+        "https://sports.yahoo.com/",
+        "https://www.yahoo.com/news/us/",
+        "https://www.yahoo.com/news/politics/",
+        "https://www.yahoo.com/news/world/",
+        "https://tech.yahoo.com/",
+        "https://www.yahoo.com/news/science/",
+        "https://www.yahoo.com/guides/originals/",
+        "https://www.yahoo.com/election/",
+        "https://weather.yahoo.com",
+        "https://www.yahoo.com/newsletters/",
+        "https://finance.yahoo.com/portfolios/",
+        "https://finance.yahoo.com/news/",
+        "https://finance.yahoo.com/markets/",
+        "https://finance.yahoo.com/research-hub/screener/",
+        "https://finance.yahoo.com/community/",
+        "https://finance.yahoo.com/personal-finance/",
+        "https://finance.yahoo.com/videos/",
+        "https://football.fantasysports.yahoo.com/",
+        "https://sports.yahoo.com/nfl/",
+        "https://sports.yahoo.com/college-football/",
+        "https://sports.yahoo.com/nba/",
+        "https://sports.yahoo.com/mlb/",
+        "https://sports.yahoo.com/nhl/",
+        "https://sports.yahoo.com/college-basketball/",
+        "https://sports.yahoo.com/soccer/",
+        "https://sports.yahoo.com/fantasy/",
+        "https://sports.yahoo.com/betting/",
+        "https://sports.yahoo.com/nfl/odds/",
+        "https://sports.yahoo.com/newsletters/yahoo-sports-am/",
+        "https://shopping.yahoo.com/",
+        "https://shopping.yahoo.com/deals/breaking-news/live/black-friday-deals-skip-the-fake-markdowns-and-shop-todays-actually-good-sales-from-apple-dyson-ugg-and-more-182709935.html",
+        "https://shopping.yahoo.com/deals/breaking-news/article/walmart-black-friday-deals-are-here-for-thanksgiving-the-best-sales-on-airpods-ninja-air-fryers-michael-kors-bags-shark-vacuums-and-more-145428414.html",
+        "https://shopping.yahoo.com/deals/breaking-news/live/amazon-black-friday-deals-live-updates-on-the-best-discounts-from-apple-yeti-ninja-ring-kitchenaid-and-more-during-the-biggest-sale-of-the-year-091610302.html",
+        "https://shopping.yahoo.com/style/",
+        "https://shopping.yahoo.com/beauty/",
+        "https://shopping.yahoo.com/health/",
+        "https://shopping.yahoo.com/home-garden/",
+        "https://shopping.yahoo.com/tech/",
+        "https://shopping.yahoo.com/gift-ideas/",
+        "https://shopping.yahoo.com/stores/",
+        "https://shopping.yahoo.com/guides/",
+        "https://shopping.yahoo.com/deals/",
+        "https://shopping.yahoo.com/toys-games/",
+        "https://shopping.yahoo.com/general/"
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+      "author": "Deena Zaidi",
+      "publisher": "CNBC",
+      "published_at": "2026-11-27T12:06:17+0000",
+      "updated_at": "2026-11-27T13:21:56+0000",
+      "date_precision": "datetime",
+      "date_basis": "published_at and updated_at metadata timestamps",
+      "url": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+      "canonical_url": "https://cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+      "exact_quote": "The S&P 500 fell 3.7% on Nov. 20 alone, closing at 6,910.39, its seventh consecutive daily decline. That left the index 11.6% below the Oct. 6 closing high of 7,818.93.",
+      "supporting_context": "Contextual financial reporting showing index trajectories later in 2026.",
+      "claim_statement_id": "S1",
+      "source_type": "reporting",
+      "cites_source_id": null,
+      "cited_url": "https://www.nber.org/research/business-cycle-dating",
+      "relationship_basis": "hyperlink",
+      "verification_status": "pass",
+      "relationship_label": "changed",
+      "reasoning_note": "Reports subsequent market trajectory and correction later in 2026 (falling to 6,910.39 from an October high of 7,818.93), shifting topic away from initial milestone crossings.",
+      "fetched_at": "2026-12-06T07:27:13.005776+00:00",
+      "fetch_status": "fetched",
+      "fetch_error": null,
+      "raw_text_hash": "03facc7cd2d731ad",
+      "raw_text_length": 3618,
+      "outbound_links": [
+        "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html#MainContent",
+        "https://www.cnbc.com/",
+        "https://www.cnbc.com/markets/",
+        "https://www.cnbc.com/business/",
+        "https://www.cnbc.com/investing/",
+        "https://www.cnbc.com/technology/",
+        "https://www.cnbc.com/politics/",
+        "https://www.cnbc.com/tv/",
+        "https://www.cnbc.com/investingclub/subscribe?__source=investingclub|globalnav|join&tpcc=investingclub|globalnav|join",
+        "https://www.cnbc.com/application/pro?__source=pro|globalnav|join&tpcc=pro|globalnav|join",
+        "https://www.cnbc.com/live-tv/",
+        "https://www.cnbc.com/watchlist/",
+        "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+        "https://www.cnbc.com/deena-zaidi/",
+        "https://www.cnbc.com/quotes/.SPX/",
+        "https://www.nber.org/research/business-cycle-dating",
+        "https://www.google.com/preferences/source?q=https://www.cnbc.com/",
+        "https://www.cnbc.com",
+        "https://www.facebook.com/cnbc/",
+        "https://www.twitter.com/cnbc/",
+        "https://www.linkedin.com/company/cnbc/",
+        "https://www.instagram.com/cnbc/",
+        "https://www.youtube.com/user/cnbc/",
+        "https://apple.news/T3OtoXcxtRkuHRkM7SpFP_Q",
+        "https://www.cnbc.com/rss-feeds/",
+        "https://www.cnbc.com/application/pro/?__source=pro|globalfooter",
+        "https://www.cnbc.com/investingclub/subscribe?__source=investingclub|globalfooter",
+        "https://www.cnbc.com/cnbc-reprints/",
+        "https://www.cnbccouncils.com/",
+        "https://www.cnbc.com/select/",
+        "https://cnbcrsh.qualtrics.com/jfe/form/SV_dgRx5X1nYC0YjNI?Origin=cnbc",
+        "https://www.cnbc.com/closed-captioning/",
+        "https://www.cnbc.com/subscribe/all-access/",
+        "https://www.cnbc.com/cnbc-news-releases/",
+        "https://www.cnbc.com/cnbc-internship-program/",
+        "https://www.cnbc.com/corrections/",
+        "https://www.cnbc.com/about/",
+        "https://www.cnbc.com/site-map/",
+        "https://www.cnbc.com/podcast/",
+        "https://www.cnbc.com/cnbc-careers-and-employment/",
+        "https://help.cnbc.com/",
+        "https://help.cnbc.com/contact/",
+        "https://www.cnbc.com/news-tips/",
+        "https://www.cnbc.com/sign-up-for-cnbc-newsletters/",
+        "https://together.nbcuni.com/advertise/?utm_source=cnbc&utm_medium=referral&utm_campaign=property_ad_pages",
+        "https://www.versantprivacy.com/privacy/cookies#accordionheader3",
+        "https://www.versantprivacy.com/privacy",
+        "http://www.versantprivacy.com/privacy/california-consumer-privacy-act",
+        "https://www.cnbc.com/terms/",
+        "https://www.cnbc.com/market-data-terms-of-service/"
+      ]
+    }
+  ],
+  "undated_sources": [],
+  "excluded_sources": [],
+  "source_edges": [
+    {
+      "edge_id": "EDGE-001",
+      "from_source_id": "SRC-005",
+      "to_source_id": null,
+      "external_url": "https://www.nber.org/research/business-cycle-dating",
+      "edge_type": "hyperlinks",
+      "evidence": "Outbound link to NBER business cycle dating page regarding recession definitions.",
+      "confidence": "high",
+      "verification_status": "unknown"
+    }
+  ],
+  "verification_checks": [
+    {
+      "check_id": "CHK-001",
+      "target_type": "source",
+      "target_id": "SRC-001",
+      "check_name": "url_format",
+      "status": "pass",
+      "explanation": "Valid absolute HTTP(S) URL."
+    },
+    {
+      "check_id": "CHK-002",
+      "target_type": "source",
+      "target_id": "SRC-001",
+      "check_name": "page_fetched",
+      "status": "pass",
+      "explanation": "Fetched via TinyFish at 2026-12-06T07:27:13.005776+00:00."
+    },
+    {
+      "check_id": "CHK-003",
+      "target_type": "source",
+      "target_id": "SRC-001",
+      "check_name": "quote_verbatim",
+      "status": "pass",
+      "explanation": "Exact character-for-character substring match in fetched page text."
+    },
+    {
+      "check_id": "CHK-004",
+      "target_type": "source",
+      "target_id": "SRC-001",
+      "check_name": "publication_date",
+      "status": "pass",
+      "explanation": "Verified publication date (datetime) from published_at ISO timestamp and article byline."
+    },
+    {
+      "check_id": "CHK-005",
+      "target_type": "source",
+      "target_id": "SRC-002",
+      "check_name": "url_format",
+      "status": "pass",
+      "explanation": "Valid absolute HTTP(S) URL."
+    },
+    {
+      "check_id": "CHK-006",
+      "target_type": "source",
+      "target_id": "SRC-002",
+      "check_name": "page_fetched",
+      "status": "pass",
+      "explanation": "Fetched via TinyFish at 2026-12-06T07:27:17.954153+00:00."
+    },
+    {
+      "check_id": "CHK-007",
+      "target_type": "source",
+      "target_id": "SRC-002",
+      "check_name": "quote_verbatim",
+      "status": "pass",
+      "explanation": "Exact character-for-character substring match in fetched page text."
+    },
+    {
+      "check_id": "CHK-008",
+      "target_type": "source",
+      "target_id": "SRC-002",
+      "check_name": "publication_date",
+      "status": "pass",
+      "explanation": "Verified publication date (datetime) from published_at and updated_at ISO timestamps in page metadata."
+    },
+    {
+      "check_id": "CHK-009",
+      "target_type": "source",
+      "target_id": "SRC-003",
+      "check_name": "url_format",
+      "status": "pass",
+      "explanation": "Valid absolute HTTP(S) URL."
+    },
+    {
+      "check_id": "CHK-010",
+      "target_type": "source",
+      "target_id": "SRC-003",
+      "check_name": "page_fetched",
+      "status": "pass",
+      "explanation": "Fetched via TinyFish at 2026-12-06T07:27:13.005776+00:00."
+    },
+    {
+      "check_id": "CHK-011",
+      "target_type": "source",
+      "target_id": "SRC-003",
+      "check_name": "quote_verbatim",
+      "status": "pass",
+      "explanation": "Exact character-for-character substring match in fetched page text."
+    },
+    {
+      "check_id": "CHK-012",
+      "target_type": "source",
+      "target_id": "SRC-003",
+      "check_name": "publication_date",
+      "status": "pass",
+      "explanation": "Verified publication date (datetime) from published_at timestamp in page metadata."
+    },
+    {
+      "check_id": "CHK-013",
+      "target_type": "source",
+      "target_id": "SRC-004",
+      "check_name": "url_format",
+      "status": "pass",
+      "explanation": "Valid absolute HTTP(S) URL."
+    },
+    {
+      "check_id": "CHK-014",
+      "target_type": "source",
+      "target_id": "SRC-004",
+      "check_name": "page_fetched",
+      "status": "pass",
+      "explanation": "Fetched via TinyFish at 2026-12-06T07:27:17.954153+00:00."
+    },
+    {
+      "check_id": "CHK-015",
+      "target_type": "source",
+      "target_id": "SRC-004",
+      "check_name": "quote_verbatim",
+      "status": "pass",
+      "explanation": "Exact character-for-character substring match in fetched page text."
+    },
+    {
+      "check_id": "CHK-016",
+      "target_type": "source",
+      "target_id": "SRC-004",
+      "check_name": "publication_date",
+      "status": "pass",
+      "explanation": "Verified publication date (datetime) from published_at timestamp in page metadata."
+    },
+    {
+      "check_id": "CHK-017",
+      "target_type": "source",
+      "target_id": "SRC-005",
+      "check_name": "url_format",
+      "status": "pass",
+      "explanation": "Valid absolute HTTP(S) URL."
+    },
+    {
+      "check_id": "CHK-018",
+      "target_type": "source",
+      "target_id": "SRC-005",
+      "check_name": "page_fetched",
+      "status": "pass",
+      "explanation": "Fetched via TinyFish at 2026-12-06T07:27:13.005776+00:00."
+    },
+    {
+      "check_id": "CHK-019",
+      "target_type": "source",
+      "target_id": "SRC-005",
+      "check_name": "quote_verbatim",
+      "status": "pass",
+      "explanation": "Exact character-for-character substring match in fetched page text."
+    },
+    {
+      "check_id": "CHK-020",
+      "target_type": "source",
+      "target_id": "SRC-005",
+      "check_name": "publication_date",
+      "status": "pass",
+      "explanation": "Verified publication date (datetime) from published_at and updated_at metadata timestamps."
+    },
+    {
+      "check_id": "CHK-021",
+      "target_type": "source",
+      "target_id": "SRC-006",
+      "check_name": "url_format",
+      "status": "pass",
+      "explanation": "Valid absolute HTTP(S) URL."
+    },
+    {
+      "check_id": "CHK-022",
+      "target_type": "source",
+      "target_id": "SRC-006",
+      "check_name": "page_fetched",
+      "status": "pass",
+      "explanation": "Fetched via TinyFish at 2026-12-06T07:27:17.954153+00:00."
+    },
+    {
+      "check_id": "CHK-023",
+      "target_type": "source",
+      "target_id": "SRC-006",
+      "check_name": "quote_verbatim",
+      "status": "pass",
+      "explanation": "Exact character-for-character substring match in fetched page text."
+    },
+    {
+      "check_id": "CHK-024",
+      "target_type": "source",
+      "target_id": "SRC-006",
+      "check_name": "publication_date",
+      "status": "pass",
+      "explanation": "Verified publication date (datetime) from published_at metadata timestamp."
+    },
+    {
+      "check_id": "CHK-025",
+      "target_type": "edge",
+      "target_id": "EDGE-001",
+      "check_name": "edge_target_resolved",
+      "status": "unknown",
+      "explanation": "External target https://www.nber.org/research/business-cycle-dating was not fetched/verified in this run."
+    },
+    {
+      "check_id": "CHK-026",
+      "target_type": "timeline",
+      "target_id": "TIMELINE",
+      "check_name": "chronology_order",
+      "status": "pass",
+      "explanation": "Ordered 6 dated source(s) by verified publication date; 0 undated source(s) placed in separate uncertain-order group."
+    }
+  ],
+  "verdicts": [
+    {
+      "source_id": "SRC-002",
+      "compared_to_source_id": null,
+      "label": "unresolved",
+      "rationale": "Earliest source found in this search reporting the first intraday crossing of 7,000 on January 28, 2026. Serves as baseline for chronological crossing.",
+      "evidence_quotes": [
+        "The S&P 500 briefly crossed 7,000 for the first time, lifted by a semiconductor rally as investors looked ahead to the Federal Reserve’s next rate decision and a wave of mega-cap earnings."
+      ],
+      "limitations": [
+        "Text verified via syndication on IBKR Campus US rather than original Finimize publisher platform."
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "compared_to_source_id": "SRC-002",
+      "label": "repeated",
+      "rationale": "Reports on the same milestone reached on January 28, 2026, echoing the crossing through presidential statements without changing the underlying milestone date.",
+      "evidence_quotes": [
+        "U.S. President Donald Trump hailed the milestone, declaring on Truth Social: “The S&P 500 just hit 7,000 for the first time ever. America is back.”"
+      ],
+      "limitations": [
+        "Relies on political statement quote rather than direct market ticker feed."
+      ]
+    },
+    {
+      "source_id": "SRC-001",
+      "compared_to_source_id": "SRC-002",
+      "label": "changed",
+      "rationale": "Materially shifts definition from first intraday crossing to first market close above 7,000, explicitly clarifying that Jan. 28 was the prior intraday crossing.",
+      "evidence_quotes": [
+        "The S&P 500 closed above the 7,000 level for the first time on April 16. The index had previously touched 7,000 in intraday trading on Jan. 28 but failed to hold the threshold through the closing bell."
+      ],
+      "limitations": [
+        "Syndicated from GuruFocus to Yahoo Finance."
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "compared_to_source_id": "SRC-001",
+      "label": "repeated",
+      "rationale": "Substantially repeats the April closing milestone, noting the new closing high of 7,022.95 and reiterating that the January peak was the prior record.",
+      "evidence_quotes": [
+        "Wednesday marked a milestone for the S&P 500, which notched an all-time closing high of 7,022.95 — wiping out every point lost since fighting between the U.S., Israel, and Iran broke out in late February and topping the January peak that had stood as the prior record."
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-006",
+      "compared_to_source_id": "SRC-004",
+      "label": "changed",
+      "rationale": "Later routine market wrap reporting higher index levels (7,297.49) in late November 2026 without referencing earlier 7,000 milestone origins.",
+      "evidence_quotes": [
+        "All told, the S&P 500 rose 114.71 points to 7,297.49."
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-005",
+      "compared_to_source_id": "SRC-004",
+      "label": "changed",
+      "rationale": "Reports subsequent market trajectory and correction later in 2026 (falling to 6,910.39 from an October high of 7,818.93), shifting topic away from initial milestone crossings.",
+      "evidence_quotes": [
+        "The S&P 500 fell 3.7% on Nov. 20 alone, closing at 6,910.39, its seventh consecutive daily decline. That left the index 11.6% below the Oct. 6 closing high of 7,818.93."
+      ],
+      "limitations": [
+        "External link to NBER was not verified."
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "ACT-001",
+      "tool_name": "search",
+      "query_or_urls": "\"S&P 500\" 7000 \"April 2026\" OR \"crossed 7,000\"",
+      "purpose": "Check for exact reports or announcements of the S&P 500 reaching 7,000 in April 2026.",
+      "started_at": "2026-12-06T07:27:01.155265+00:00",
+      "ended_at": "2026-12-06T07:27:05.019739+00:00",
+      "duration_ms": 3859,
+      "status": "succeeded",
+      "result_count": 10,
+      "summary": "Search returned 10 result(s) for '\"S&P 500\" 7000 \"April 2026\" OR \"crossed 7,000\"'.",
+      "error_summary": null
+    },
+    {
+      "activity_id": "ACT-002",
+      "tool_name": "search",
+      "query_or_urls": "\"S&P 500\" milestone record all-time high history 7000",
+      "purpose": "Check official historical records and market tracking to determine if the 7,000 milestone has ever occurred.",
+      "started_at": "2026-12-06T07:27:05.035529+00:00",
+      "ended_at": "2026-12-06T07:27:07.095982+00:00",
+      "duration_ms": 2062,
+      "status": "succeeded",
+      "result_count": 10,
+      "summary": "Search returned 10 result(s) for '\"S&P 500\" milestone record all-time high history 7000'.",
+      "error_summary": null
+    },
+    {
+      "activity_id": "ACT-003",
+      "tool_name": "search",
+      "query_or_urls": "S&P 500 index reaches 7,000 record high",
+      "purpose": "Identify any major financial news coverage documenting the index crossing 7,000.",
+      "started_at": "2026-12-06T07:27:07.104202+00:00",
+      "ended_at": "2026-12-06T07:27:09.368275+00:00",
+      "duration_ms": 2265,
+      "status": "succeeded",
+      "result_count": 10,
+      "summary": "Search returned 10 result(s) for 'S&P 500 index reaches 7,000 record high'.",
+      "error_summary": null
+    },
+    {
+      "activity_id": "ACT-004",
+      "tool_name": "fetch_content",
+      "query_or_urls": "https://home.saxo/en-gb/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026, https://finance.yahoo.com/markets/stocks/articles/p-500-breaks-7-000-123208327.html, https://cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html, https://www.home.saxo/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026, https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history",
+      "purpose": "Read top search candidates to extract verbatim quotes and citations",
+      "started_at": "2026-12-06T07:27:09.376468+00:00",
+      "ended_at": "2026-12-06T07:27:13.037581+00:00",
+      "duration_ms": 3655,
+      "status": "succeeded",
+      "result_count": 3,
+      "summary": "Fetched 3 page(s) (2 failed).",
+      "error_summary": "https://home.saxo/en-gb/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026: page_not_found; https://www.home.saxo/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026: page_not_found"
+    },
+    {
+      "activity_id": "ACT-005",
+      "tool_name": "fetch_content",
+      "query_or_urls": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-rise-ahead-021841973.html, https://www.interactivebrokers.com/campus/traders-insight/securities/stocks/sp-500-taps-7000-as-chip-stocks-lead-the-charge/, https://finance.yahoo.com/markets/stocks/articles/p-500-closes-above-7-114705399.html",
+      "purpose": "Follow cited or remaining candidate pages toward earliest source",
+      "started_at": "2026-12-06T07:27:13.054739+00:00",
+      "ended_at": "2026-12-06T07:27:17.981037+00:00",
+      "duration_ms": 4922,
+      "status": "succeeded",
+      "result_count": 3,
+      "summary": "Fetched 3 page(s).",
+      "error_summary": null
+    }
+  ],
+  "events": [
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 1,
+      "timestamp": "2026-12-06T07:26:48.983318+00:00",
+      "stage": "queued",
+      "event_type": "run_started",
+      "summary": "Started investigation for claim: The S&P 500 crossed 7,000 for the first time in history in April 2026",
+      "status": "info",
+      "details": {
+        "original_claim": "The S&P 500 crossed 7,000 for the first time in history in April 2026"
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 2,
+      "timestamp": "2026-12-06T07:26:49.001883+00:00",
+      "stage": "decomposing",
+      "event_type": "stage_started",
+      "summary": "Stage 1 & 2: Decomposing claim and planning 3 searches with Gemini ADK.",
+      "status": "info",
+      "details": {}
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 3,
+      "timestamp": "2026-12-06T07:26:58.038294+00:00",
+      "stage": "decomposing",
+      "event_type": "claim_decomposed",
+      "summary": "Prepared 1 statement(s) and 4 search variant(s).",
+      "status": "success",
+      "details": {
+        "statement_count": 1,
+        "search_variants": [
+          "S&P 500 crosses 7000",
+          "S&P 500 7000 milestone April 2026",
+          "SPX 7000 all-time high",
+          "S&P 500 record high 7,000"
+        ]
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 4,
+      "timestamp": "2026-12-06T07:26:58.055332+00:00",
+      "stage": "planning",
+      "event_type": "plan_ready",
+      "summary": "Planned 3 sequential TinyFish search(es) (fetch cap: 8).",
+      "status": "success",
+      "details": {
+        "queries": [
+          "\"S&P 500\" 7000 \"April 2026\" OR \"crossed 7,000\"",
+          "\"S&P 500\" milestone record all-time high history 7000",
+          "S&P 500 index reaches 7,000 record high"
+        ]
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 5,
+      "timestamp": "2026-12-06T07:26:58.069554+00:00",
+      "stage": "searching",
+      "event_type": "stage_started",
+      "summary": "Stage 3: Connecting to TinyFish MCP and running sequential searches.",
+      "status": "info",
+      "details": {}
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 6,
+      "timestamp": "2026-12-06T07:27:01.157376+00:00",
+      "stage": "searching",
+      "event_type": "search_started",
+      "summary": "Searching TinyFish (1/3): \"S&P 500\" 7000 \"April 2026\" OR \"crossed 7,000\"",
+      "status": "info",
+      "details": {
+        "query": "\"S&P 500\" 7000 \"April 2026\" OR \"crossed 7,000\"",
+        "domain_type": "web"
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 7,
+      "timestamp": "2026-12-06T07:27:05.022923+00:00",
+      "stage": "searching",
+      "event_type": "search_completed",
+      "summary": "Search returned 10 result(s) for '\"S&P 500\" 7000 \"April 2026\" OR \"crossed 7,000\"'.",
+      "status": "success",
+      "details": {
+        "activity_id": "ACT-001",
+        "result_count": 10,
+        "duration_ms": 3859
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 8,
+      "timestamp": "2026-12-06T07:27:05.039174+00:00",
+      "stage": "searching",
+      "event_type": "search_started",
+      "summary": "Searching TinyFish (2/3): \"S&P 500\" milestone record all-time high history 7000",
+      "status": "info",
+      "details": {
+        "query": "\"S&P 500\" milestone record all-time high history 7000",
+        "domain_type": "web"
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 9,
+      "timestamp": "2026-12-06T07:27:07.099023+00:00",
+      "stage": "searching",
+      "event_type": "search_completed",
+      "summary": "Search returned 10 result(s) for '\"S&P 500\" milestone record all-time high history 7000'.",
+      "status": "success",
+      "details": {
+        "activity_id": "ACT-002",
+        "result_count": 10,
+        "duration_ms": 2062
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 10,
+      "timestamp": "2026-12-06T07:27:07.108939+00:00",
+      "stage": "searching",
+      "event_type": "search_started",
+      "summary": "Searching TinyFish (3/3): S&P 500 index reaches 7,000 record high",
+      "status": "info",
+      "details": {
+        "query": "S&P 500 index reaches 7,000 record high",
+        "domain_type": "news"
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 11,
+      "timestamp": "2026-12-06T07:27:09.370310+00:00",
+      "stage": "searching",
+      "event_type": "search_completed",
+      "summary": "Search returned 10 result(s) for 'S&P 500 index reaches 7,000 record high'.",
+      "status": "success",
+      "details": {
+        "activity_id": "ACT-003",
+        "result_count": 10,
+        "duration_ms": 2265
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 12,
+      "timestamp": "2026-12-06T07:27:09.380001+00:00",
+      "stage": "fetching",
+      "event_type": "fetch_started",
+      "summary": "Fetching 5 page(s) via TinyFish.",
+      "status": "info",
+      "details": {
+        "urls": [
+          "https://home.saxo/en-gb/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026",
+          "https://finance.yahoo.com/markets/stocks/articles/p-500-breaks-7-000-123208327.html",
+          "https://cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+          "https://www.home.saxo/content/articles/options/options-brief---sp-500-clears-7000---16-april-2026-16042026",
+          "https://abcnews.com.pk/major-u-s-stock-market-index-sp-500-hits-7000-for-first-time-in-history"
+        ]
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 13,
+      "timestamp": "2026-12-06T07:27:13.042210+00:00",
+      "stage": "fetching",
+      "event_type": "fetch_completed",
+      "summary": "Fetched 3 page(s) (2 failed).",
+      "status": "success",
+      "details": {
+        "activity_id": "ACT-004",
+        "fetched_titles": [
+          "S&P 500 Breaks 7,000 Milestone for Second Time Ever in History",
+          "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+          "Major U.S. stock market index S&P 500 hits 7,000 for first time in history"
+        ]
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 14,
+      "timestamp": "2026-12-06T07:27:13.050409+00:00",
+      "stage": "tracing",
+      "event_type": "stage_started",
+      "summary": "Stage 3b: Following 3 additional citation/candidate URL(s).",
+      "status": "info",
+      "details": {}
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 15,
+      "timestamp": "2026-12-06T07:27:13.058551+00:00",
+      "stage": "fetching",
+      "event_type": "fetch_started",
+      "summary": "Fetching 3 page(s) via TinyFish.",
+      "status": "info",
+      "details": {
+        "urls": [
+          "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-rise-ahead-021841973.html",
+          "https://www.interactivebrokers.com/campus/traders-insight/securities/stocks/sp-500-taps-7000-as-chip-stocks-lead-the-charge/",
+          "https://finance.yahoo.com/markets/stocks/articles/p-500-closes-above-7-114705399.html"
+        ]
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 16,
+      "timestamp": "2026-12-06T07:27:17.985127+00:00",
+      "stage": "fetching",
+      "event_type": "fetch_completed",
+      "summary": "Fetched 3 page(s).",
+      "status": "success",
+      "details": {
+        "activity_id": "ACT-005",
+        "fetched_titles": [
+          "Stocks jump to close out an erratic week that was also Wall Street's best in more than a year",
+          "S&P 500 Taps 7,000 As Chip Stocks Lead The Charge | IBKR Campus US",
+          "S&P 500 closes above 7,000 for the first time"
+        ]
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 17,
+      "timestamp": "2026-12-06T07:27:18.011324+00:00",
+      "stage": "tracing",
+      "event_type": "stage_started",
+      "summary": "Extracting quotes and citation edges from 6 fetched page(s).",
+      "status": "info",
+      "details": {}
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 18,
+      "timestamp": "2026-12-06T07:27:49.788561+00:00",
+      "stage": "tracing",
+      "event_type": "research_collected",
+      "summary": "Extracted 6 candidate source(s) across 5 TinyFish tool call(s).",
+      "status": "success",
+      "details": {
+        "candidate_count": 6,
+        "activity_count": 5
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 19,
+      "timestamp": "2026-12-06T07:27:49.809963+00:00",
+      "stage": "verifying",
+      "event_type": "stage_started",
+      "summary": "Stage 4: Running deterministic quote, URL, date, and edge checks.",
+      "status": "info",
+      "details": {}
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 20,
+      "timestamp": "2026-12-06T07:27:49.841255+00:00",
+      "stage": "verifying",
+      "event_type": "verification_completed",
+      "summary": "Deterministic checks complete: 6 dated verified, 0 undated verified, 0 excluded (25 check(s) passed, 0 failed).",
+      "status": "success",
+      "details": {
+        "dated_verified": 6,
+        "undated_verified": 0,
+        "excluded": 0,
+        "checks_passed": 25,
+        "checks_failed": 0
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 21,
+      "timestamp": "2026-12-06T07:27:49.863446+00:00",
+      "stage": "comparing",
+      "event_type": "stage_started",
+      "summary": "Stage 5: Classifying wording changes and earliest supported source.",
+      "status": "info",
+      "details": {}
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 22,
+      "timestamp": "2026-12-06T07:28:30.843385+00:00",
+      "stage": "completed_with_gaps",
+      "event_type": "verdict_ready",
+      "summary": "Exact claim not confirmed — Best finding: S&P 500 first crossed 7,000 intraday on January 28, 2026, and recorded its first closing milestone above 7,000 on April 16, 2026",
+      "status": "warning",
+      "details": {
+        "outcome_status": "no_original_source_found"
+      }
+    },
+    {
+      "run_id": "3e6f81a973d3",
+      "seq": 23,
+      "timestamp": "2026-12-06T07:28:30.854192+00:00",
+      "stage": "completed_with_gaps",
+      "event_type": "run_completed",
+      "summary": "Run finished with status 'completed_with_gaps'.",
+      "status": "warning",
+      "details": {
+        "run_id": "3e6f81a973d3"
+      }
+    }
+  ],
+  "error_message": null
+}

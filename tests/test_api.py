@@ -37,7 +37,7 @@ class ApiTests(unittest.TestCase):
                 exact_claim = "Banglore is the next silicon valley"
                 created = client.post(
                     "/api/research-runs",
-                    json={"original_claim": exact_claim},
+                    json={"original_claim": exact_claim, "research_mode": "deep"},
                 )
                 self.assertEqual(created.status_code, 202)
                 body = created.json()
@@ -47,6 +47,7 @@ class ApiTests(unittest.TestCase):
                 fetched = client.get(f"/api/research-runs/{run_id}")
                 self.assertEqual(fetched.status_code, 200)
                 self.assertEqual(fetched.json()["original_claim"], exact_claim)
+                self.assertEqual(fetched.json()["research_mode"], "deep")
 
 
 if __name__ == "__main__":
