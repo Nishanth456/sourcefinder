@@ -1,0 +1,6 @@
+# Gemini Agent Development Kit (ADK) is the sole agent framework.
+google-adk[mcp]
+python-dotenv
+fastapi
+uvicorn[standard]
+pydantic

@@ -1,0 +1,27 @@
+# Local Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+
+# Local research inputs and generated results
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Tool and editor state
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+
+# Frontend build artifacts and dependencies
+frontend/node_modules/
+frontend/dist/
